@@ -362,8 +362,9 @@
     }
     .section-heading-content,
     .section-heading > div:first-child {
-      flex: 1 1 480px;
+      flex: 1 1 auto;
       max-width: 650px;
+      height: auto;
     }
     .section-heading h2 {
       margin-bottom: 12px;
@@ -964,22 +965,42 @@
 
     @media (max-width: 980px) {
       .section-heading {
+        display: flex !important;
         align-items: flex-start !important;
         flex-direction: column !important;
-        gap: 20px !important;
-        margin-bottom: 34px !important;
+        gap: 14px !important;
+        margin-bottom: 24px !important;
+        height: auto !important;
       }
       .section-heading-content,
       .section-heading > div:first-child {
+        flex: 0 0 auto !important;
         width: 100% !important;
         max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin-bottom: 0 !important;
+      }
+      .section-heading h2 {
+        margin-bottom: 8px !important;
+      }
+      .section-heading .section-copy {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        line-height: 1.55 !important;
       }
       .tabs {
         min-width: 0 !important;
         width: 100% !important;
+        margin-top: 4px !important;
+        margin-bottom: 0 !important;
       }
-      .process-timeline { grid-template-columns: 1fr; gap: 24px; }
+      .process-timeline { grid-template-columns: 1fr; gap: 20px; }
       .process-connector-arrow { display: none; }
+      .partners-section { padding: 48px 0 54px !important; }
+      .partners-header { margin-bottom: 20px !important; }
+      .services, .why, .process, .testimonial { padding: 60px 0 !important; }
     }
 
     .service-custom-fields {
@@ -1502,7 +1523,7 @@
       .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
       .stat:first-child, .stat:nth-child(3) { padding-left: 0; }
       .services, .why, .process, .testimonial { padding: 78px 0; }
-      .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 34px; }
+      
       .tabs { min-width: 0; width: 100%; }
       .tab { min-height: 58px; padding-inline: 8px; }
       .tab strong { font-size: .78rem; }
