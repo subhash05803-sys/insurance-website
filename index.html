@@ -134,10 +134,10 @@
     .trust-row { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; color: var(--navy-soft); font-size: .86rem; font-weight: 600; }
     .trust-row span { display: flex; align-items: center; gap: 8px; }
     .trust-row svg { width: 18px; height: 18px; fill: none; stroke: var(--teal); stroke-width: 2; }
-    .hero-visual { position: relative; min-height: 520px; perspective: 1200px; transform-style: preserve-3d; }
+    .hero-visual { position: relative; padding: 0 0 38px 35px; perspective: 1200px; transform-style: preserve-3d; }
     .hero-visual::before { position: absolute; inset: 12% -5% 4% 12%; border-radius: 45%; background: radial-gradient(circle, rgba(214,170,89,.22), rgba(214,170,89,.08) 40%, transparent 70%); content: ""; filter: blur(22px); transform: translateZ(-50px); }
-    .image-frame { position: absolute; inset: 0 0 38px 35px; overflow: hidden; border: 5px solid rgba(255,255,255,.82); border-radius: 110px 18px 110px 18px; background: #e7e0d4; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 34px 70px rgba(0,0,0,.22), 0 8px 18px rgba(0,0,0,.12); transform: rotateY(-3deg) rotateX(1deg); transform-style: preserve-3d; transition: box-shadow .35s ease; will-change: transform; }
-    .image-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(1.06) contrast(1.05); transition: transform .6s ease; }
+    .image-frame { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border: 5px solid rgba(255,255,255,.82); border-radius: 18% 18px 18% 18px; background: #e7e0d4; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 34px 70px rgba(0,0,0,.22), 0 8px 18px rgba(0,0,0,.12); transform: rotateY(-3deg) rotateX(1deg); transform-style: preserve-3d; transition: box-shadow .35s ease; will-change: transform; }
+    .image-frame img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: saturate(1.06) contrast(1.05); transition: transform .6s ease; }
     .image-frame::before { position: absolute; z-index: 2; top: -45%; left: -75%; width: 45%; height: 190%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent); content: ""; transform: rotate(24deg); animation: heroShine 7s ease-in-out infinite; }
     .image-frame::after { position: absolute; inset: 0; background: linear-gradient(145deg, rgba(255,255,255,.16), transparent 38%, rgba(20,44,69,.12)); content: ""; }
     .hero-visual:hover .image-frame img { transform: scale(1.025); }
@@ -1495,9 +1495,11 @@
       .nav-links > a:not(.btn) { padding: 14px 5px; }
       .nav-links > a:not(.btn)::after { display: none; }
       .menu-btn { display: block; }
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
       .hero-copy { max-width: 720px; }
-      .hero-visual { width: min(650px, 100%); margin-inline: auto; }
+      .hero-visual { width: min(540px, 100%); min-height: 0 !important; padding: 0 !important; margin-inline: auto; perspective: none; transform-style: flat; }
+      .image-frame { inset: auto !important; width: 100%; aspect-ratio: 1 / 1; border-radius: 16% 16px 16% 16px; transform: none !important; transform-style: flat !important; }
+      .hero-visual:hover .image-frame img { transform: none !important; }
       .services-grid { grid-template-columns: 1fr 1fr; }
       .why-grid { grid-template-columns: 1fr; gap: 65px; }
       .why-visual { max-width: 650px; width: 100%; margin-inline: auto; }
@@ -1512,10 +1514,10 @@
       .topbar { display: none; }
       .nav { min-height: 68px; }
       .nav-links { top: 68px; }
-      .hero { padding: 65px 0 55px; }
-      h1 { font-size: clamp(2.55rem, 13vw, 4rem); }
-      .hero-visual { min-height: 420px; }
-      .image-frame { inset: 0 0 30px 10px; border-radius: 110px 12px 110px 12px; }
+      .hero { padding: 48px 0 44px; }
+      h1 { font-size: clamp(2.45rem, 11.5vw, 4rem); }
+      .hero-visual { width: 100%; min-height: 0 !important; padding: 0 !important; }
+      .image-frame { inset: auto !important; width: 100%; aspect-ratio: 1 / 1; border-width: 4px; border-radius: 15% 14px 15% 14px; transform: none !important; }
       .quote-card { right: 0; width: 195px; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
       .stat { padding: 24px 15px; }
@@ -2756,6 +2758,10 @@
         rangeX: 6,
         rangeY: 7,
         update: (x, y) => {
+          if (window.innerWidth <= 980) {
+            heroFrame.style.transform = '';
+            return;
+          }
           heroFrame.style.transform = `rotateY(${y.toFixed(3)}deg) rotateX(${x.toFixed(3)}deg)`;
         }
       });
